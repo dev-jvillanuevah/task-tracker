@@ -85,7 +85,7 @@ func (t *Client) GetTasks() []*common.Task {
 func (t *Client) ListTasks(status *common.TaskStatus) error {
 	tasksToShow := t.tasks
 	if status != nil && *status != "" {
-		if !slices.Contains[[]common.TaskStatus, common.TaskStatus](common.ValidStatus, *status) {
+		if !slices.Contains(common.ValidStatus, *status) {
 			return fmt.Errorf("invalid task status")
 		}
 		tasksToShow = t.filterTasksByStatus(status)
@@ -102,7 +102,7 @@ func (t *Client) ListTasks(status *common.TaskStatus) error {
 
 func (t *Client) MarkInProgress(id int) error {
 	task := t.findTask(id)
-	if task.Status != common.StatusDone {
+	if task.Status != common.StatusToDo {
 		return fmt.Errorf("error updating task %d with status %s, the status should be %s", task.ID, task.Status, common.StatusToDo)
 	}
 	task.Status = common.StatusInProgress
